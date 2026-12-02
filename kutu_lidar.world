@@ -65,84 +65,6 @@
         <kinematic>0</kinematic>
       </link>
     </model>
-    <model name='traffic_cone_1'>
-      <static>1</static>
-      <pose>2.5 0 0 0 -0 0</pose>
-      <link name='link'>
-        <collision name='collision'>
-          <pose>0 0 0.25 0 -0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.175</radius>
-              <length>0.5</length>
-            </cylinder>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <pose>-0 -0 0.0052 0 -0 0</pose>
-          <geometry>
-            <mesh>
-              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
-            </mesh>
-          </geometry>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
-    <model name='traffic_cone_2'>
-      <static>1</static>
-      <pose>3.8 0.9 0 0 -0 0</pose>
-      <link name='link'>
-        <collision name='collision'>
-          <pose>0 0 0.25 0 -0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.175</radius>
-              <length>0.5</length>
-            </cylinder>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <pose>-0 -0 0.0052 0 -0 0</pose>
-          <geometry>
-            <mesh>
-              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
-            </mesh>
-          </geometry>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
     <model name='ash_rover'>
       <pose>0 0 0 0 -0 0</pose>
       <link name='chassis'>
@@ -509,6 +431,82 @@
         <parent>chassis</parent>
         <child>lidar_link</child>
       </joint>
+      <link name='imu_link'>
+        <pose>0 0 0.25 0 -0 0</pose>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <iyy>0.0001</iyy>
+            <izz>0.0001</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <sensor name='imu_sensor' type='imu'>
+          <always_on>1</always_on>
+          <update_rate>50</update_rate>
+          <visualize>1</visualize>
+          <imu>
+            <angular_velocity>
+              <x>
+                <noise type='gaussian'>
+                  <mean>0</mean>
+                  <stddev>0.0002</stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type='gaussian'>
+                  <mean>0</mean>
+                  <stddev>0.0002</stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type='gaussian'>
+                  <mean>0</mean>
+                  <stddev>0.0002</stddev>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type='gaussian'>
+                  <mean>0</mean>
+                  <stddev>0.017</stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type='gaussian'>
+                  <mean>0</mean>
+                  <stddev>0.017</stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type='gaussian'>
+                  <mean>0</mean>
+                  <stddev>0.017</stddev>
+                </noise>
+              </z>
+            </linear_acceleration>
+          </imu>
+          <plugin name='imu_plugin' filename='libgazebo_ros_imu_sensor.so'>
+            <ros>
+              <remapping>~/out:=imu</remapping>
+            </ros>
+            <initial_orientation_as_reference>0</initial_orientation_as_reference>
+            <frame_name>imu_link</frame_name>
+          </plugin>
+        </sensor>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='imu_joint' type='fixed'>
+        <parent>chassis</parent>
+        <child>imu_link</child>
+      </joint>
       <plugin name='diff_drive' filename='libgazebo_ros_diff_drive.so'>
         <num_wheel_pairs>2</num_wheel_pairs>
         <left_joint>fl_joint</left_joint>
@@ -524,23 +522,7 @@
         <odometry_frame>odom</odometry_frame>
         <robot_base_frame>chassis</robot_base_frame>
       </plugin>
-    
-      <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
-        <num_wheel_pairs>2</num_wheel_pairs>
-        <left_joint>fl_joint</left_joint>
-        <right_joint>fr_joint</right_joint>
-        <left_joint>rl_joint</left_joint>
-        <right_joint>rr_joint</right_joint>
-        <wheel_separation>0.46</wheel_separation>
-        <wheel_diameter>0.30</wheel_diameter>
-        <max_wheel_torque>30</max_wheel_torque>
-        <max_wheel_acceleration>1.5</max_wheel_acceleration>
-        <publish_odom>true</publish_odom>
-        <publish_odom_tf>true</publish_odom_tf>
-        <odometry_frame>odom</odometry_frame>
-        <robot_base_frame>chassis</robot_base_frame>
-      </plugin>
-</model>
+    </model>
     <gravity>0 0 -9.8</gravity>
     <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
     <atmosphere type='adiabatic'/>
@@ -565,475 +547,55 @@
       <elevation>0</elevation>
       <heading_deg>0</heading_deg>
     </spherical_coordinates>
-    <model name='unit_box'>
-      <pose>-1.16952 1.53411 0.5 0 -0 0</pose>
-      <link name='link'>
-        <inertial>
-          <mass>1</mass>
-          <inertia>
-            <ixx>0.166667</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.166667</iyy>
-            <iyz>0</iyz>
-            <izz>0.166667</izz>
-          </inertia>
-          <pose>0 0 0 0 -0 0</pose>
-        </inertial>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
-    <model name='unit_box_0'>
-      <pose>2.58993 -4.39247 0.5 0 -0 0</pose>
-      <link name='link'>
-        <inertial>
-          <mass>1</mass>
-          <inertia>
-            <ixx>0.166667</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.166667</iyy>
-            <iyz>0</iyz>
-            <izz>0.166667</izz>
-          </inertia>
-          <pose>0 0 0 0 -0 0</pose>
-        </inertial>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
-    <model name='unit_box_1'>
-      <pose>1.71338 -4.3758 0.5 0 -0 0</pose>
-      <link name='link'>
-        <inertial>
-          <mass>1</mass>
-          <inertia>
-            <ixx>0.166667</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.166667</iyy>
-            <iyz>0</iyz>
-            <izz>0.166667</izz>
-          </inertia>
-          <pose>0 0 0 0 -0 0</pose>
-        </inertial>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
-    <model name='unit_box_2'>
-      <pose>0.969691 -4.4172 0.5 0 -0 0</pose>
-      <link name='link'>
-        <inertial>
-          <mass>1</mass>
-          <inertia>
-            <ixx>0.166667</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.166667</iyy>
-            <iyz>0</iyz>
-            <izz>0.166667</izz>
-          </inertia>
-          <pose>0 0 0 0 -0 0</pose>
-        </inertial>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
-    <model name='unit_box_3'>
-      <pose>0.075471 -4.42443 0.5 0 -0 0</pose>
-      <link name='link'>
-        <inertial>
-          <mass>1</mass>
-          <inertia>
-            <ixx>0.166667</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.166667</iyy>
-            <iyz>0</iyz>
-            <izz>0.166667</izz>
-          </inertia>
-          <pose>0 0 0 0 -0 0</pose>
-        </inertial>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
-    <model name='unit_cylinder'>
-      <pose>0.508175 -1.65457 0.5 0 -0 0</pose>
-      <link name='link'>
-        <inertial>
-          <mass>1</mass>
-          <inertia>
-            <ixx>0.145833</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.145833</iyy>
-            <iyz>0</iyz>
-            <izz>0.125</izz>
-          </inertia>
-          <pose>0 0 0 0 -0 0</pose>
-        </inertial>
-        <collision name='collision'>
-          <geometry>
-            <cylinder>
-              <radius>0.5</radius>
-              <length>1</length>
-            </cylinder>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <geometry>
-            <cylinder>
-              <radius>0.5</radius>
-              <length>1</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
-    <model name='unit_box_4'>
-      <pose>6.73443 2.72925 0.5 0 -0 0</pose>
-      <link name='link'>
-        <inertial>
-          <mass>1</mass>
-          <inertia>
-            <ixx>0.166667</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.166667</iyy>
-            <iyz>0</iyz>
-            <izz>0.166667</izz>
-          </inertia>
-          <pose>0 0 0 0 -0 0</pose>
-        </inertial>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
-    <model name='unit_box_5'>
-      <pose>7.50209 -4.24266 0.5 0 -0 0</pose>
-      <link name='link'>
-        <inertial>
-          <mass>1</mass>
-          <inertia>
-            <ixx>0.166667</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.166667</iyy>
-            <iyz>0</iyz>
-            <izz>0.166667</izz>
-          </inertia>
-          <pose>0 0 0 0 -0 0</pose>
-        </inertial>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
     <state world_name='default'>
-      <sim_time>0 0</sim_time>
-      <real_time>0 0</real_time>
-      <wall_time>1795711805 1768762</wall_time>
-      <iterations>0</iterations>
+      <sim_time>151 602000000</sim_time>
+      <real_time>152 43441345</real_time>
+      <wall_time>1796236364 348693494</wall_time>
+      <iterations>151602</iterations>
       <model name='ash_rover'>
-        <pose>2.43616 1.25481 2.63624 -0.004289 2.2e-05 -3.07911</pose>
+        <pose>-4.6954 4.59555 0 0 -0 3.0785</pose>
         <scale>1 1 1</scale>
         <link name='chassis'>
-          <pose>2.43625 1.25327 2.99624 -0.004289 2.2e-05 -3.07911</pose>
-          <velocity>0.000169 -0.005407 -2.36066 0.017695 0.001017 0.00102</velocity>
-          <acceleration>2e-06 0 -9.80002 -1e-06 2.6e-05 0</acceleration>
-          <wrench>2.6e-05 2e-06 -117.6 0 -0 0</wrench>
+          <pose>-4.6954 4.59555 0.36 0 -0 3.0785</pose>
+          <velocity>-7e-06 0 -1e-06 0 -0 0</velocity>
+          <acceleration>0 0 3e-06 1e-06 -0 0</acceleration>
+          <wrench>0 2e-06 3.1e-05 0 -0 0</wrench>
         </link>
         <link name='fl_wheel'>
-          <pose>2.03143 0.702828 2.78398 -3.1353 -0.82123 0.057871</pose>
-          <velocity>0.000515 -0.002064 -2.36998 0.017695 0.001017 0.00102</velocity>
-          <acceleration>-1.4e-05 0.000165 -9.79996 -1e-06 1.5e-05 0</acceleration>
-          <wrench>-2.1e-05 0.000248 -14.6999 0 -0 0</wrench>
+          <pose>-5.16603 4.09923 0.150001 -3.14159 -0.946454 -0.063099</pose>
+          <velocity>-7e-06 -0 -1e-06 -1.4e-05 -4.3e-05 -0</velocity>
+          <acceleration>0 1e-06 3e-06 3.2e-05 -2e-06 -0</acceleration>
+          <wrench>1e-06 2e-06 4e-06 0 -0 0</wrench>
         </link>
         <link name='fr_wheel'>
-          <pose>1.96587 1.75077 2.78848 -3.1356 0.772336 0.066657</pose>
-          <velocity>-0.000549 -0.002211 -2.35137 0.017695 0.001017 0.00102</velocity>
-          <acceleration>5e-06 -0.000165 -9.79996 -1e-06 1.5e-05 0</acceleration>
-          <wrench>8e-06 -0.000247 -14.6999 0 -0 0</wrench>
+          <pose>-5.09982 5.14714 0.15 3.14159 0.739625 -0.063098</pose>
+          <velocity>-6e-06 1e-06 -1e-06 9e-06 -4.3e-05 0</velocity>
+          <acceleration>-0 -2e-06 3e-06 -3.2e-05 4e-06 1e-06</acceleration>
+          <wrench>-0 -2e-06 4e-06 0 -0 0</wrench>
+        </link>
+        <link name='imu_link'>
+          <pose>-4.6954 4.59555 0.25 0 -0 3.0785</pose>
+          <velocity>-7e-06 0 -1e-06 0 -0 0</velocity>
+          <acceleration>0 0 3e-06 1e-06 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
         <link name='lidar_link'>
-          <pose>2.23123 1.23905 3.32123 -0.004289 2.2e-05 -3.07911</pose>
-          <velocity>0.000514 -0.011367 -2.3607 0.017695 0.001017 0.00102</velocity>
-          <acceleration>1.3e-05 2e-06 -9.80012 -1e-06 1.5e-05 0</acceleration>
-          <wrench>3e-06 0 -1.96002 0 -0 0</wrench>
+          <pose>-4.90049 4.6085 0.685001 0 1e-06 3.0785</pose>
+          <velocity>-7e-06 0 -1e-06 0 -0 0</velocity>
+          <acceleration>-0 -0 3e-06 1e-06 -0 0</acceleration>
+          <wrench>-0 -0 1e-06 0 -0 0</wrench>
         </link>
         <link name='rl_wheel'>
-          <pose>2.90652 0.757574 2.784 -3.13728 -0.098604 0.062055</pose>
-          <velocity>0.000459 -0.001172 -2.36991 0.017695 0.001017 0.00102</velocity>
-          <acceleration>-1.5e-05 0.000164 -9.79995 -1e-06 1.5e-05 0</acceleration>
-          <wrench>-2.2e-05 0.000246 -14.6999 0 -0 0</wrench>
+          <pose>-4.29097 4.04395 0.150001 -3.14159 -0.114262 -0.063094</pose>
+          <velocity>-7e-06 -0 -1e-06 -1.4e-05 -4.1e-05 0</velocity>
+          <acceleration>-0 2e-06 3e-06 3.2e-05 -7e-06 -0</acceleration>
+          <wrench>-0 2e-06 4e-06 0 -0 0</wrench>
         </link>
         <link name='rr_wheel'>
-          <pose>2.84096 1.80552 2.7885 -3.13607 -0.681277 0.059002</pose>
-          <velocity>-0.000605 -0.001318 -2.35129 0.017695 0.001017 0.00102</velocity>
-          <acceleration>4e-06 -0.000166 -9.79995 -1e-06 1.5e-05 0</acceleration>
-          <wrench>7e-06 -0.00025 -14.6999 0 -0 0</wrench>
+          <pose>-4.22477 5.09186 0.15 3.14159 -0.578374 -0.063091</pose>
+          <velocity>-6e-06 1e-06 -1e-06 8e-06 -4.4e-05 0</velocity>
+          <acceleration>-0 -1e-06 3e-06 -3.2e-05 5e-06 -1e-06</acceleration>
+          <wrench>-0 -2e-06 4e-06 0 -0 0</wrench>
         </link>
       </model>
       <model name='ground_plane'>
@@ -1046,104 +608,264 @@
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='traffic_cone_1'>
-        <pose>2.5 0 0 0 -0 0</pose>
+      <model name='parkur_koni_1'>
+        <pose>-2.94594 5.90901 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>2.5 0 0 0 -0 0</pose>
+          <pose>-2.94594 5.90901 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='traffic_cone_2'>
-        <pose>3.8 0.9 0 0 -0 0</pose>
+      <model name='parkur_koni_10'>
+        <pose>4.99368 0.021211 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>3.8 0.9 0 0 -0 0</pose>
+          <pose>4.99368 0.021211 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box'>
-        <pose>-1.16952 1.53411 0.5 0 -0 0</pose>
+      <model name='parkur_koni_2'>
+        <pose>-3.15946 2.99578 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-1.16952 1.53411 0.5 0 -0 0</pose>
-          <velocity>-0.004886 3e-06 0.004891 -6e-06 -0.009771 0</velocity>
-          <acceleration>-9.78197 0.006191 9.78231 -0.012424 -0.714369 -6.1e-05</acceleration>
-          <wrench>-9.78197 0.006191 9.78231 0 -0 0</wrench>
+          <pose>-3.15946 2.99578 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_0'>
-        <pose>2.43174 -4.73455 0.499998 1.36584 -1.57079 0.435654</pose>
+      <model name='parkur_koni_3'>
+        <pose>-0.611953 5.68684 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>2.43174 -4.73455 0.499998 1.36584 -1.57079 0.435654</pose>
-          <velocity>0.002262 -0.000918 -0.003404 0.001835 0.004525 -1e-06</velocity>
-          <acceleration>2.41043 -1.49352 -6.45834 2.98646 -1.46282 0.000207</acceleration>
-          <wrench>2.41043 -1.49352 -6.45834 0 -0 0</wrench>
+          <pose>-0.611953 5.68684 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_1'>
-        <pose>1.5233 -5.48553 0.5 3.14159 -0 -2.41414</pose>
+      <model name='parkur_koni_4'>
+        <pose>-1.11 2.37135 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>1.5233 -5.48553 0.5 3.14159 -0 -2.41414</pose>
-          <velocity>0 -0 0 0 -0 0</velocity>
-          <acceleration>0 -0 -0 0 -0 0</acceleration>
-          <wrench>0 -0 -0 0 -0 0</wrench>
+          <pose>-1.11 2.37135 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_2'>
-        <pose>0.533305 -4.8316 0.5 0 -0 -0.399469</pose>
+      <model name='parkur_koni_5'>
+        <pose>1.19985 4.94678 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>0.533305 -4.8316 0.5 0 -0 -0.399469</pose>
-          <velocity>0.001897 0.004501 0.004891 -0.009002 0.003796 1e-06</velocity>
-          <acceleration>3.80348 9.0105 9.78145 0.828358 1.32466 0.000606</acceleration>
-          <wrench>3.80348 9.0105 9.78145 0 -0 0</wrench>
+          <pose>1.19985 4.94678 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_3'>
-        <pose>-0.425372 -4.53087 0.5 0 0 -0.399083</pose>
+      <model name='parkur_koni_6'>
+        <pose>2.90442 3.67586 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-0.425372 -4.53087 0.5 0 0 -0.399083</pose>
-          <velocity>-0.001896 -0.004502 0.004891 0.009004 -0.003792 1e-06</velocity>
-          <acceleration>-3.80001 -9.01197 9.78145 -0.825416 -1.31771 0.000606</acceleration>
-          <wrench>-3.80001 -9.01197 9.78145 0 -0 0</wrench>
+          <pose>2.90442 3.67586 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_4'>
-        <pose>6.73443 2.72925 0.5 0 -0 0</pose>
+      <model name='parkur_koni_7'>
+        <pose>0.647392 1.17215 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>6.73443 2.72925 0.5 0 -0 0</pose>
-          <velocity>-0.004886 -3e-06 0.004891 6e-06 -0.009771 -0</velocity>
-          <acceleration>-9.78197 -0.006191 9.78231 0.012424 -0.714369 6.1e-05</acceleration>
-          <wrench>-9.78197 -0.006191 9.78231 0 -0 0</wrench>
+          <pose>0.647392 1.17215 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_5'>
-        <pose>7.50209 -4.24266 0.5 0 -0 0</pose>
+      <model name='parkur_koni_8'>
+        <pose>4.05407 2.29658 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>7.50209 -4.24266 0.5 0 -0 0</pose>
-          <velocity>-0.004886 -3e-06 0.004891 6e-06 -0.009771 -0</velocity>
-          <acceleration>-9.78197 -0.006191 9.78231 0.012424 -0.714369 6.1e-05</acceleration>
-          <wrench>-9.78197 -0.006191 9.78231 0 -0 0</wrench>
+          <pose>4.05407 2.29658 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_cylinder'>
-        <pose>0.508174 -1.65457 0.499998 3e-06 -3e-06 0</pose>
+      <model name='parkur_koni_9'>
+        <pose>1.03962 -0.819312 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>0.508174 -1.65457 0.499998 3e-06 -3e-06 0</pose>
-          <velocity>-0.001363 -0.001444 -0.0023 0.002888 -0.002727 -0</velocity>
-          <acceleration>0 0 -9.8 -0 -0 -0</acceleration>
-          <wrench>0 0 -9.8 0 -0 0</wrench>
+          <pose>1.03962 -0.819312 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone'>
+        <pose>1.03295 -2.67153 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>1.03295 -2.67153 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_0'>
+        <pose>5.09257 -2.07919 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>5.09257 -2.07919 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_1'>
+        <pose>5.04006 -4.80497 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>5.04006 -4.80497 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_10'>
+        <pose>-6.7855 -5.71198 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-6.7855 -5.71198 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_11'>
+        <pose>-7.2853 -4.32076 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-7.2853 -4.32076 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_12'>
+        <pose>-7.4676 -2.81224 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-7.4676 -2.81224 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_13'>
+        <pose>-7.50321 -1.50455 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-7.50321 -1.50455 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_14'>
+        <pose>-3.70392 -0.718058 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-3.70392 -0.718058 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_2'>
+        <pose>-0.307555 -3.3451 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.307555 -3.3451 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_3'>
+        <pose>3.92314 -6.50845 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>3.92314 -6.50845 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_4'>
+        <pose>1.50511 -7.21698 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>1.50511 -7.21698 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_5'>
+        <pose>-0.905996 -7.33957 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.905996 -7.33957 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_6'>
+        <pose>-2.35357 -2.95733 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-2.35357 -2.95733 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_7'>
+        <pose>-3.26056 -6.96857 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-3.26056 -6.96857 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_8'>
+        <pose>-5.3666 -6.57785 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-5.3666 -6.57785 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='parkur_koni_9_clone_9'>
+        <pose>-3.56825 -2.0853 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-3.56825 -2.0853 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <light name='sun'>
@@ -1152,10 +874,1029 @@
     </state>
     <gui fullscreen='0'>
       <camera name='user_camera'>
-        <pose>-9.8263 -10.0731 13.5466 0 0.7618 0.731421</pose>
+        <pose>-25.5033 -1.20709 26.9645 0 0.789802 -0.047996</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>
     </gui>
+    <plugin name='gazebo_ros_state' filename='libgazebo_ros_state.so'>
+      <ros>
+        <namespace>/gazebo</namespace>
+      </ros>
+    </plugin>
+    <model name='parkur_koni_1'>
+      <static>1</static>
+      <pose>2 0.75 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_2'>
+      <static>1</static>
+      <pose>2 -0.75 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_3'>
+      <static>1</static>
+      <pose>4 0.95 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_4'>
+      <static>1</static>
+      <pose>4 -0.55 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_5'>
+      <static>1</static>
+      <pose>6 0.25 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_6'>
+      <static>1</static>
+      <pose>8 -0.45 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_7'>
+      <static>1</static>
+      <pose>10 0.35 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_8'>
+      <static>1</static>
+      <pose>12 0.8 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9'>
+      <static>1</static>
+      <pose>12 -0.8 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_10'>
+      <static>1</static>
+      <pose>13.8 0 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone'>
+      <static>1</static>
+      <pose>1.03295 -2.67153 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_0'>
+      <static>1</static>
+      <pose>5.09257 -2.07919 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_1'>
+      <static>1</static>
+      <pose>5.04006 -4.80497 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_2'>
+      <static>1</static>
+      <pose>-0.307555 -3.3451 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_3'>
+      <static>1</static>
+      <pose>3.92314 -6.50845 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_4'>
+      <static>1</static>
+      <pose>1.50511 -7.21698 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_5'>
+      <static>1</static>
+      <pose>-0.905996 -7.33957 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_6'>
+      <static>1</static>
+      <pose>-2.35357 -2.95733 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_7'>
+      <static>1</static>
+      <pose>-3.26056 -6.96857 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_8'>
+      <static>1</static>
+      <pose>-5.3666 -6.57785 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_9'>
+      <static>1</static>
+      <pose>-3.56825 -2.0853 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_10'>
+      <static>1</static>
+      <pose>-6.7855 -5.71198 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_11'>
+      <static>1</static>
+      <pose>-7.2853 -4.32076 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_12'>
+      <static>1</static>
+      <pose>-7.4676 -2.81224 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_13'>
+      <static>1</static>
+      <pose>-7.50321 -1.50455 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='parkur_koni_9_clone_14'>
+      <static>1</static>
+      <pose>-3.70392 -0.718058 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.175</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>-0 -0 0.0052 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/yigit/ash_rover_lidar_sim/meshes/traffic_cone.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
   </world>
 </sdf>
