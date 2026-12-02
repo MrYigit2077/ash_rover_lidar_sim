@@ -11,7 +11,7 @@
 
     ./baslat.sh
 
-3. Yeni bir terminal sekmesi (Ctrl + Shift + T) açıp LiDAR yayınını doğrulayın:
+3. Yeni bir terminal sekmesi (Ctrl + Shift + T) açıp veri yayınını doğrulayın:
 
     ros2 topic hz /scan
     ros2 topic list
