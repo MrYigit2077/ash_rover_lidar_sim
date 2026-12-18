@@ -92,7 +92,7 @@
     </spherical_coordinates>
     <gui fullscreen="0">
       <camera name="user_camera">
-        <pose>-25.5033 -1.20709 26.9645 0 0.789802 -0.047996</pose>
+        <pose>20.4006 7.1031 26.9645 0.0000 0.7898 -3.1265</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>
@@ -104,7 +104,7 @@
     </plugin>
     <model name="parkur_koni_1">
       <static>1</static>
-      <pose>-2.94594 5.90901 0 0 -0 0</pose>
+      <pose>-1.6632 -1.4211 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -144,7 +144,7 @@
     </model>
     <model name="parkur_koni_2">
       <static>1</static>
-      <pose>-3.15946 2.99578 0 0 -0 0</pose>
+      <pose>-1.6338 1.4998 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -184,7 +184,7 @@
     </model>
     <model name="parkur_koni_3">
       <static>1</static>
-      <pose>-0.611953 5.68684 0 0 -0 0</pose>
+      <pose>-4.0065 -1.3465 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -224,7 +224,7 @@
     </model>
     <model name="parkur_koni_4">
       <static>1</static>
-      <pose>-1.11 2.37135 0 0 -0 0</pose>
+      <pose>-3.7185 1.9938 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -264,7 +264,7 @@
     </model>
     <model name="parkur_koni_5">
       <static>1</static>
-      <pose>1.19985 4.94678 0 0 -0 0</pose>
+      <pose>-5.8614 -0.7222 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -304,7 +304,7 @@
     </model>
     <model name="parkur_koni_6">
       <static>1</static>
-      <pose>2.90442 3.67586 0 0 -0 0</pose>
+      <pose>-7.6427 0.4387 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -344,7 +344,7 @@
     </model>
     <model name="parkur_koni_7">
       <static>1</static>
-      <pose>0.647392 1.17215 0 0 -0 0</pose>
+      <pose>-5.5480 3.0798 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -384,7 +384,7 @@
     </model>
     <model name="parkur_koni_8">
       <static>1</static>
-      <pose>4.05407 2.29658 0 0 -0 0</pose>
+      <pose>-8.8770 1.7428 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -424,7 +424,7 @@
     </model>
     <model name="parkur_koni_9">
       <static>1</static>
-      <pose>1.03962 -0.819312 0 0 -0 0</pose>
+      <pose>-6.0650 5.0425 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -464,7 +464,7 @@
     </model>
     <model name="parkur_koni_10">
       <static>1</static>
-      <pose>4.99368 0.021211 0 0 -0 0</pose>
+      <pose>-9.9582 3.9544 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -504,7 +504,7 @@
     </model>
     <model name="parkur_koni_9_clone">
       <static>1</static>
-      <pose>1.03295 -2.67153 0 0 -0 0</pose>
+      <pose>-6.1752 6.8915 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -544,7 +544,7 @@
     </model>
     <model name="parkur_koni_9_clone_0">
       <static>1</static>
-      <pose>5.09257 -2.07919 0 0 -0 0</pose>
+      <pose>-10.1893 6.0444 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -584,7 +584,7 @@
     </model>
     <model name="parkur_koni_9_clone_1">
       <static>1</static>
-      <pose>5.04006 -4.80497 0 0 -0 0</pose>
+      <pose>-10.3088 8.7680 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -624,7 +624,7 @@
     </model>
     <model name="parkur_koni_9_clone_2">
       <static>1</static>
-      <pose>-0.307555 -3.3451 0 0 -0 0</pose>
+      <pose>-4.8798 7.6482 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -664,7 +664,7 @@
     </model>
     <model name="parkur_koni_9_clone_3">
       <static>1</static>
-      <pose>3.92314 -6.50845 0 0 -0 0</pose>
+      <pose>-9.3015 10.5386 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -704,7 +704,7 @@
     </model>
     <model name="parkur_koni_9_clone_4">
       <static>1</static>
-      <pose>1.50511 -7.21698 0 0 -0 0</pose>
+      <pose>-6.9330 11.3981 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -744,7 +744,7 @@
     </model>
     <model name="parkur_koni_9_clone_5">
       <static>1</static>
-      <pose>-0.905996 -7.33957 0 0 -0 0</pose>
+      <pose>-4.5344 11.6725 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -784,7 +784,7 @@
     </model>
     <model name="parkur_koni_9_clone_6">
       <static>1</static>
-      <pose>-2.35357 -2.95733 0 0 -0 0</pose>
+      <pose>-2.8134 7.3902 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -824,7 +824,7 @@
     </model>
     <model name="parkur_koni_9_clone_7">
       <static>1</static>
-      <pose>-3.26056 -6.96857 0 0 -0 0</pose>
+      <pose>-2.1611 11.4507 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -864,7 +864,7 @@
     </model>
     <model name="parkur_koni_9_clone_8">
       <static>1</static>
-      <pose>-5.3666 -6.57785 0 0 -0 0</pose>
+      <pose>-0.0346 11.1935 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -904,7 +904,7 @@
     </model>
     <model name="parkur_koni_9_clone_9">
       <static>1</static>
-      <pose>-3.56825 -2.0853 0 0 -0 0</pose>
+      <pose>-1.5461 6.5965 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -944,7 +944,7 @@
     </model>
     <model name="parkur_koni_9_clone_10">
       <static>1</static>
-      <pose>-6.7855 -5.71198 0 0 -0 0</pose>
+      <pose>1.4360 10.4189 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -984,7 +984,7 @@
     </model>
     <model name="parkur_koni_9_clone_11">
       <static>1</static>
-      <pose>-7.2853 -4.32076 0 0 -0 0</pose>
+      <pose>2.0226 9.0619 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -1024,7 +1024,7 @@
     </model>
     <model name="parkur_koni_9_clone_12">
       <static>1</static>
-      <pose>-7.4676 -2.81224 0 0 -0 0</pose>
+      <pose>2.2996 7.5679 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -1064,7 +1064,7 @@
     </model>
     <model name="parkur_koni_9_clone_13">
       <static>1</static>
-      <pose>-7.50321 -1.50455 0 0 -0 0</pose>
+      <pose>2.4176 6.2650 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -1104,7 +1104,7 @@
     </model>
     <model name="parkur_koni_9_clone_14">
       <static>1</static>
-      <pose>-3.70392 -0.718058 0 0 -0 0</pose>
+      <pose>-1.3245 5.2406 0.0000 0.0000 -0.0000 -3.0785</pose>
       <link name="link">
         <collision name="collision">
           <pose>0 0 0.50 0 0 0</pose>
@@ -1140,6 +1140,73 @@
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name="imu_test_rampasi">
+      <static>true</static>
+      <pose>0.0 -4.92 0.0 0 0 0</pose>
+      <link name="ramp_up">
+        <pose>0.9997 0.0 0.0551 0 -0.105 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.0 2.5 0.10</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.0 2.5 0.10</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.45 0.05 1</ambient>
+            <diffuse>0.9 0.45 0.05 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="top_plateau">
+        <pose>2.9890 0.0 0.1596 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.0 2.5 0.10</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.0 2.5 0.10</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.4 0.05 1</ambient>
+            <diffuse>0.85 0.4 0.05 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="ramp_down">
+        <pose>4.9783 0.0 0.0551 0 0.105 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.0 2.5 0.10</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.0 2.5 0.10</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.45 0.05 1</ambient>
+            <diffuse>0.9 0.45 0.05 1</diffuse>
+          </material>
+        </visual>
       </link>
     </model>
   </world>
